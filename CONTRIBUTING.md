@@ -1,4 +1,4 @@
-# Welcome to @ondemos/libdemos-swift contributing guide <!-- omit in toc -->
+# Welcome to p2party/libdemos-swift contributing guide <!-- omit in toc -->
 
 Thank you for investing your time in contributing to our project! Any contribution you make will be reflected on the project's GitHub homepage :sparkles:.
 
@@ -17,23 +17,19 @@ To get an overview of the project, read the [README](README.md). Here are some r
 
 ## Getting started
 
-To get started you need to have [emsdk](https://github.com/emscripten-core/emsdk) installed on your machine and in your path.
-You also need to clone this repository and [libsodium](https://github.com/jedisct1/libsodium) as a submodule in order to be able to compile the library
+Clone the Swift package with its pinned C library and libsodium submodules. With Swift 5.10 or later installed, run the package tests from the checkout.
 
+```sh
+git clone --recurse-submodules https://github.com/p2party/libdemos-swift.git
+cd libdemos-swift
+swift test
 ```
-git clone git@github.com:ondemos/libdemos.git ondemos
-cd ondemos 
-git submodule update --init --recursive
-source ./build.sh
-```
-
-The build script will compile the files in the [__tests__](__tests_) folder. For now this only tests the private liquid voting functionality.
 
 ### Issues
 
 #### Create a new issue
 
-If you spot a problem with the code, [search if an issue already exists](https://github.com/ondemos/libdemos/issues). If a related issue doesn't exist,
+If you spot a problem with the code, [search if an issue already exists](https://github.com/p2party/libdemos-swift/issues). If a related issue doesn't exist,
 you can open a new issue by pasting the relevant output of your terminal.
 
 #### Solve an issue
