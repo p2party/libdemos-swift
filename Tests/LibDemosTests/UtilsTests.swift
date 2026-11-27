@@ -4,6 +4,24 @@ import XCTest
 @testable import LibDemos
 
 final class UtilsTests: XCTestCase {
+  func testNativeBindingCompatibility() throws {
+    let message = Data("libdemos public compatibility fixture".utf8)
+    let seed = try argon2(str: message, salt: Data(0..<16))
+    let pair = try keyPairFromSeed(seed: seed)
+    let hex = pair.publicKey.map { String(format: "%02x", $0) }.joined()
+    XCTAssertEqual(hex, "ff71c727e1968823238b162d2ce04d2010621d9cf154c64373afa62fd66206b0")
+    XCTAssertThrowsError(try keyPairFromSeed(seed: Data([1])))
+    let signature = try sign(data: Data(), secretKey: pair.secretKey)
+    XCTAssertTrue(try verify(data: Data(), signature: signature, publicKey: pair.publicKey))
+    XCTAssertFalse(try verify(data: Data([1]), signature: signature, publicKey: pair.publicKey))
+    let key = Data(repeating: 3, count: 32)
+    let byte = Data([7])
+    let encrypted = try encryptSymmetric(message: byte, symmetricKey: key, additionalData: Data())
+    XCTAssertEqual(try decryptSymmetric(encrypted: encrypted, symmetricKey: key, additionalData: Data()), byte)
+    XCTAssertEqual(try randomBytes(length: 0), Data())
+    XCTAssertThrowsError(try randomBytes(length: -1))
+  }
+
   func testRandomBytes() {
     do {
       let data1 = try randomBytes(length: 10)

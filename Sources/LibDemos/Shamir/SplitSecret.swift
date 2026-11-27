@@ -19,7 +19,7 @@ public func splitSecret(secret: Data, sharesLen: UInt, theshold: UInt) throws ->
       UInt32(theshold),
       UInt32(secret.count),
       [UInt8](secret),
-      OpaquePointer(ptr.baseAddress)
+      ptr.baseAddress
     )
   }
 

@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import Security
 
 public struct Wordlist {
   static let data: [String] = {

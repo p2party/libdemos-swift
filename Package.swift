@@ -16,7 +16,8 @@ let package = Package(
   targets: [
     .target(
       name: "Clibdemos",
-      exclude: ["__tests__", "./libsodium/test"],
+      path: "Sources",
+      exclude: ["LibDemos", "Clibdemos/__tests__", "Clibdemos/libsodium/test"],
       sources: [
         "./src/demos.c",
         "./libsodium/src/libsodium/randombytes/randombytes.c",
@@ -61,15 +62,15 @@ let package = Package(
         "./libsodium/src/libsodium/crypto_pwhash/argon2/argon2-encoding.c",
         "./libsodium/src/libsodium/crypto_pwhash/argon2/blake2b-long.c",
         "./libsodium/src/libsodium/crypto_pwhash/argon2/argon2-fill-block-ref.c",
+        "./libsodium/src/libsodium/crypto_pwhash/argon2/argon2-fill-block-neon.c",
         "./libsodium/src/libsodium/crypto_pwhash/argon2/pwhash_argon2id.c",
-      ],
-      publicHeadersPath: "./include",
+      ].map { "Clibdemos/" + $0 },
+      publicHeadersPath: "ClibdemosHeaders",
       cSettings: [
-        .headerSearchPath("./include"), // Path to main C library headers
-        .headerSearchPath("./libsodium/src/libsodium/include"), // Path to submodule headers
-        .headerSearchPath("./libsodium/src/libsodium/include/sodium"), // Path to submodule headers
-        .headerSearchPath("./libsodium/src/libsodium/include/sodium/private"), // Path to submodule headers
-        .headerSearchPath("../../Resources")
+        .headerSearchPath("Clibdemos/include"), // Path to main C library headers
+        .headerSearchPath("Clibdemos/libsodium/src/libsodium/include"), // Path to submodule headers
+        .headerSearchPath("Clibdemos/libsodium/src/libsodium/include/sodium"), // Path to submodule headers
+        .headerSearchPath("Clibdemos/libsodium/src/libsodium/include/sodium/private"), // Path to submodule headers
       ]),
     .target(
       name: "LibDemos",

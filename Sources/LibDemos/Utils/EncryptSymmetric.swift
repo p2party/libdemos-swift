@@ -13,22 +13,13 @@ public func encryptSymmetric(message: Data, symmetricKey: Data, additionalData: 
   guard symmetricKey.count == 32 else { throw EncryptionError.incorrectSymmetricKeySize }
 
   var encrypted = [UInt8](repeating: 0, count: 12 + message.count + 16)
-  let msgMemory = message.withUnsafeBytes { (unsafeBytes) in
-    return unsafeBytes.bindMemory(to: UInt8.self).baseAddress!
-  }
-  let symMemory = symmetricKey.withUnsafeBytes { (unsafeBytes) in
-    return unsafeBytes.bindMemory(to: UInt8.self).baseAddress!
-  }
-  let addMemory = additionalData.withUnsafeBytes { (unsafeBytes) in
-    return unsafeBytes.bindMemory(to: UInt8.self).baseAddress!
-  }
 
   let res = encrypt_chachapoly_symmetric(
     UInt32(message.count),
-    msgMemory,
-    symMemory,
+    [UInt8](message),
+    [UInt8](symmetricKey),
     UInt32(additionalData.count),
-    addMemory,
+    [UInt8](additionalData),
     &encrypted
   )
 

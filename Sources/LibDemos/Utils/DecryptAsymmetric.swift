@@ -18,29 +18,17 @@ public func decryptAsymmetric(
 
   guard receiverSecretKey.count == 64 else { throw EncryptionError.incorrectSecretKeySize }
 
-  guard encrypted.count > 12 + 16 + 1 else { throw EncryptionError.incorrectEncryptedSize }
+  guard encrypted.count >= 12 + 16 else { throw EncryptionError.incorrectEncryptedSize }
 
   var decrypted = [UInt8](repeating: 0, count: encrypted.count - 12 - 16)
-  let encMemory = encrypted.withUnsafeBytes { (unsafeBytes) in
-    return unsafeBytes.bindMemory(to: UInt8.self).baseAddress!
-  }
-  let pubMemory = senderPublicKey.withUnsafeBytes { (unsafeBytes) in
-    return unsafeBytes.bindMemory(to: UInt8.self).baseAddress!
-  }
-  let secMemory = receiverSecretKey.withUnsafeBytes { (unsafeBytes) in
-    return unsafeBytes.bindMemory(to: UInt8.self).baseAddress!
-  }
-  let addMemory = additionalData.withUnsafeBytes { (unsafeBytes) in
-    return unsafeBytes.bindMemory(to: UInt8.self).baseAddress!
-  }
 
   let res = decrypt_chachapoly_asymmetric(
     UInt32(encrypted.count),
-    encMemory,
-    pubMemory,
-    secMemory,
+    [UInt8](encrypted),
+    [UInt8](senderPublicKey),
+    [UInt8](receiverSecretKey),
     UInt32(additionalData.count),
-    addMemory,
+    [UInt8](additionalData),
     &decrypted
   )
 

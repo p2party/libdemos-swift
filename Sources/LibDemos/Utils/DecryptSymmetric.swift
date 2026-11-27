@@ -13,25 +13,16 @@ public func decryptSymmetric(encrypted: Data, symmetricKey: Data, additionalData
 {
   guard symmetricKey.count == 32 else { throw EncryptionError.incorrectSymmetricKeySize }
 
-  guard encrypted.count > 12 + 16 + 1 else { throw EncryptionError.incorrectEncryptedSize }
+  guard encrypted.count >= 12 + 16 else { throw EncryptionError.incorrectEncryptedSize }
 
   var decrypted = [UInt8](repeating: 0, count: encrypted.count - 12 - 16)
-  let encMemory = encrypted.withUnsafeBytes { (unsafeBytes) in
-    return unsafeBytes.bindMemory(to: UInt8.self).baseAddress!
-  }
-  let symMemory = symmetricKey.withUnsafeBytes { (unsafeBytes) in
-    return unsafeBytes.bindMemory(to: UInt8.self).baseAddress!
-  }
-  let addMemory = additionalData.withUnsafeBytes { (unsafeBytes) in
-    return unsafeBytes.bindMemory(to: UInt8.self).baseAddress!
-  }
 
   let res = decrypt_chachapoly_symmetric(
     UInt32(encrypted.count),
-    encMemory,
-    symMemory,
+    [UInt8](encrypted),
+    [UInt8](symmetricKey),
     UInt32(additionalData.count),
-    addMemory,
+    [UInt8](additionalData),
     &decrypted
   )
 

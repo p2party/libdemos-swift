@@ -19,6 +19,12 @@ The library also has mnemonic generation, validation and Ed25519 key pair from m
 
 Finally, you can calculate [Merkle roots](https://en.wikipedia.org/wiki/Merkle_tree), proofs and validate proofs from trees. The relevant functionality is in the [Merkle](Sources/LibDemos/Merkle) folder. 
 
+## Building and testing
+
+Clone the package with `git clone --recurse-submodules https://github.com/p2party/libdemos-swift.git` and run `swift test --configuration release` in its directory. SwiftPM compiles the voting library and its pinned libsodium 1.0.22 sources. Apple platforms use the system cryptographic APIs where available. The Linux build uses the bundled native implementations.
+
+The November 2026 update checks a fixed Argon2-to-Ed25519 derivation against the previous native release, verifies signatures and exercises short authenticated messages. The Swift key pair exposes its 32-byte public key and 64-byte secret key. Seed-based key generation requires exactly 32 bytes. [Native dependency](https://github.com/p2party/libdemos/commit/6f985d65e2f7bac33e919cc6c15e5248a181113d)
+
 ## License
 
 The source code is licensed under the terms of the Affero General Public License version 3.0 (see [LICENSE](LICENSE)).

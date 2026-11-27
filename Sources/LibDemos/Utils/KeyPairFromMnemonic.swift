@@ -5,7 +5,6 @@
 //  Created by ondemOS on 12/6/24.
 //
 
-import CryptoKit
 import Foundation
 
 public func mnemonicToSeed(words: [String], password: String?) throws -> Data {

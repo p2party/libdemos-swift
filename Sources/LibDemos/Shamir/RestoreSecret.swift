@@ -33,8 +33,8 @@ public func restoreSecret(shares: [Data]) throws -> Data {
       return restore_secret(
         UInt32(shares.count),
         UInt32(secretLen),
-        OpaquePointer(sharesBaseAddress),
-        secretBaseAddress
+        sharesBaseAddress.assumingMemoryBound(to: UInt8.self),
+        secretBaseAddress.assumingMemoryBound(to: UInt8.self)
       )
     }
   }
